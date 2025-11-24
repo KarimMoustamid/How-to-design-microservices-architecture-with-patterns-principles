@@ -1,0 +1,43 @@
+﻿<div class="top-row">
+    <div class="container-fluid top-row-inner">
+        <a class="brand" href="/">WebAppLegacy</a>
+
+        <!-- visible toggle button for narrow screens -->
+        <input id="navToggle" type="checkbox" title="Navigation menu" class="navbar-toggler" aria-hidden="true" />
+        <label for="navToggle" class="navbar-toggler-btn" aria-hidden="false" aria-label="Toggle navigation">
+            <span class="hamburger" aria-hidden="true"></span>
+        </label>
+    </div>
+</div>
+
+<div class="nav-scrollable" onclick="document.getElementById('navToggle').checked = false">
+    <nav class="nav flex-column" role="navigation" aria-label="Main navigation">
+        <div class="nav-item">
+            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
+                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span>
+                <span class="link-text">Home</span>
+            </NavLink>
+        </div>
+
+        <div class="nav-item">
+            <NavLink class="nav-link" href="products">
+                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span>
+                <span class="link-text">Products</span>
+            </NavLink>
+        </div>
+
+        <div class="nav-item">
+            <NavLink class="nav-link" href="cart">
+                <span class="bi bi-cart-fill-nav-menu" aria-hidden="true"></span>
+                <span class="link-text">Shopping Cart</span>
+            </NavLink>
+        </div>
+
+        <div class="nav-item">
+            <NavLink class="nav-link" href="orders">
+                <span class="bi bi-receipt-nav-menu" aria-hidden="true"></span>
+                <span class="link-text">Orders</span>
+            </NavLink>
+        </div>
+    </nav>
+</div>

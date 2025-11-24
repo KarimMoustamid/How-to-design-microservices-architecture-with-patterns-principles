@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="480" viewBox="0 0 640 480" fill="none">
+  <rect width="100%" height="100%" rx="16" fill="#eef2f7" />
+  <g transform="translate(48,72)" fill="#c9d6e3">
+    <rect x="0" y="0" width="544" height="336" rx="12" />
+    <g transform="translate(32,32)" fill="#d6e3f2">
+      <rect x="0" y="0" width="200" height="120" rx="8" />
+      <rect x="220" y="0" width="272" height="24" rx="6" />
+      <rect x="220" y="36" width="192" height="18" rx="6" />
+      <rect x="220" y="64" width="240" height="18" rx="6" />
+    </g>
+  </g>
+  <g transform="translate(520,360)" fill="#bcd0e8">
+    <circle cx="0" cy="0" r="32" />
+  </g>
+  <title>Placeholder illustration</title>
+</svg>

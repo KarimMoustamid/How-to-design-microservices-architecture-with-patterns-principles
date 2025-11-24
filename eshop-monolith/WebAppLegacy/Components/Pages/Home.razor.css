@@ -1,0 +1,46 @@
+.home-hero {
+  background: linear-gradient(90deg, #f8fafc 0%, #ffffff 100%);
+  border-radius: 0.75rem;
+  padding: 2rem;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+  margin-top: 1rem;
+}
+
+.home-hero .display-4 {
+  color: #004e92;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.home-hero .lead {
+  color: #5b6b72;
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+
+.home-hero img {
+  max-width: 320px;
+  width: 100%;
+  height: auto;
+}
+
+/* Style Bootstrap buttons inside this component (scoped) */
+:deep(.btn-primary) {
+  background: linear-gradient(90deg, #0066cc, #004e92);
+  border: none;
+  box-shadow: 0 4px 10px rgba(0, 78, 146, 0.12);
+}
+
+:deep(.btn-primary:hover) {
+  filter: brightness(0.95);
+}
+
+@media (max-width: 767.98px) {
+  .home-hero {
+    padding: 1.25rem;
+  }
+  .home-hero img {
+    max-width: 220px;
+    margin: 0 auto;
+  }
+}

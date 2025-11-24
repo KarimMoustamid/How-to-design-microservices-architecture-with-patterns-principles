@@ -1,0 +1,155 @@
+/* Scoped styles for NavMenu.razor */
+:global(:root) {
+  --nav-bg: #0b2948; /* deep blue */
+  --nav-accent: #1b6ec2;
+  --nav-text: #eef6ff;
+  --nav-muted: rgba(255,255,255,0.75);
+}
+
+.top-row {
+  background: linear-gradient(90deg, var(--nav-accent), #1463a6);
+  color: var(--nav-text);
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.top-row-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand {
+  font-weight: 700;
+  color: var(--nav-text);
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding-left: 0.5rem;
+}
+
+/* Toggle button (hidden on desktop) */
+.navbar-toggler {
+  display: none; /* controlled by media queries */
+}
+
+.navbar-toggler-btn {
+  display: none;
+  width: 40px;
+  height: 36px;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.06);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  display: block;
+  width: 20px;
+  height: 2px;
+  background: var(--nav-text);
+  border-radius: 2px;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.hamburger::before { transform: translateY(-6px); }
+.hamburger::after { transform: translateY(4px); }
+
+/* Nav container */
+.nav-scrollable {
+  width: 240px;
+  min-height: calc(100vh - 56px);
+  background: linear-gradient(180deg, rgba(11,41,72,0.98), rgba(8,30,55,0.98));
+  color: var(--nav-text);
+  padding: 0.75rem 0;
+  box-shadow: 2px 0 6px rgba(3,30,60,0.12);
+  position: fixed;
+  left: 0;
+  top: 56px; /* height of header */
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+}
+
+.nav-item {
+  margin: 0.25rem 0;
+  padding: 0 0.5rem;
+}
+
+.nav-link {
+  display: flex;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.5rem 0.6rem;
+  color: var(--nav-text);
+  text-decoration: none;
+  border-radius: 6px;
+  transition: background-color 0.14s ease, transform 0.06s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background: rgba(255,255,255,0.04);
+  transform: translateX(2px);
+}
+
+.link-text { font-weight: 600; }
+
+/* icon placeholders: keep text sizing reasonable */
+.nav-link .bi { font-size: 1.05rem; color: var(--nav-muted); }
+
+/* Mobile behavior: hide sidebar, show slide-in */
+@media (max-width: 900px) {
+  .nav-scrollable {
+    position: fixed;
+    top: 56px;
+    left: -310px;
+    width: 280px;
+    transition: left 0.22s cubic-bezier(.2,.8,.25,1);
+    z-index: 1200;
+    min-height: calc(100vh - 56px);
+  }
+
+  .navbar-toggler { display: none; }
+  .navbar-toggler-btn { display: flex; }
+
+  /* when checkbox checked, slide in */
+  #navToggle:checked ~ .nav-scrollable,
+  /* also support the case where the checkbox is earlier in DOM (it is here) */
+  #navToggle:checked + .nav-scrollable,
+  #navToggle:checked ~ div .nav-scrollable {
+    left: 0; /* slide in */
+  }
+
+  /* transform hamburger when active */
+  #navToggle:checked + label .hamburger {
+    opacity: 0;
+  }
+  #navToggle:checked + label .hamburger::before {
+    transform: translateY(0) rotate(45deg);
+    opacity: 1;
+  }
+  #navToggle:checked + label .hamburger::after {
+    transform: translateY(0) rotate(-45deg);
+    opacity: 1;
+  }
+
+  /* make header sticky and create overlay clickable area */
+  .top-row { position: fixed; top: 0; left: 0; right: 0; z-index: 1300; }
+  .nav-scrollable { top: 56px; }
+}
+
+/* small tweaks for very narrow screens */
+@media (max-width: 420px) {
+  .nav-scrollable { width: 100%; left: -100%; }
+  #navToggle:checked ~ .nav-scrollable { left: 0; }
+}
